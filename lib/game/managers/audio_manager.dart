@@ -104,6 +104,15 @@ void toggleSfx() {
   _isSfxEnabled = !_isSfxEnabled;
 }
 
+void dispose() {
+  try {
+    FlameAudio.bgm.dispose();
+  } catch (e) {
+    print('Error disposing audio: $e');
+  }
+}
+
+
 }
 
 
