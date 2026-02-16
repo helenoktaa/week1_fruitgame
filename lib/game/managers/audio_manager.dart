@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flame_audio/flame_audio.dart';
 
 class AudioManager {
@@ -56,8 +55,6 @@ void stopBackgroundMusic() {
     print('Error stopping background music: $e');
   }
 }
-}
-
 /// Play sound effect
 void playSfx(String fileName) {
   if (_isSfxEnabled) {
@@ -80,3 +77,33 @@ void playSfxWithVolume(String fileName, double volume) {
     }
   }
 }
+
+void setMusicVolume(double volume) {
+  _musicVolume = volume.clamp(0.0, 1.0);
+  try {
+    FlameAudio.bgm.audioPlayer.setVolume(_musicVolume);
+  } catch (e) {
+    print('Error setting music volume: $e');
+  }
+}
+
+void setSfxVolume(double volume) {
+  _sfxVolume = volume.clamp(0.0, 1.0);
+}
+
+void toggleMusic() {
+  _isMusicEnabled = !_isMusicEnabled;
+  if (_isMusicEnabled) {
+    FlameAudio.bgm.resume();
+  } else {
+    FlameAudio.bgm.pause();
+  }
+}
+
+void toggleSfx() {
+  _isSfxEnabled = !_isSfxEnabled;
+}
+
+}
+
+
