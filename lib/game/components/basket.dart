@@ -32,5 +32,23 @@ class Basket extends PositionComponent with HasGameRef, CollisionCallbacks {
     );
 
     canvas.drawRRect(rect, paint);
+
+     // Handle paint
+    final handlePaint = Paint()
+      ..color = Colors.brown[800]!
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3;
+
+    // Draw handle
+    final handlePath = Path()
+      ..moveTo(10, 0)
+      ..quadraticBezierTo(
+        size.x / 2,
+        -20,
+        size.x - 10,
+        0,
+      );
+
+    canvas.drawPath(handlePath, handlePaint);
   }
 }
