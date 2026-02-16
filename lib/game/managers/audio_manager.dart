@@ -18,4 +18,43 @@ class AudioManager {
   bool get isSfxEnabled => _isSfxEnabled;
   double get musicVolume => _musicVolume;
   double get sfxVolume => _sfxVolume;
+
+  /// Initialize audio system
+Future<void> initialize() async {
+  try {
+    await FlameAudio.audioCache.loadAll([
+      'music/background_music.mp3',
+      'sfx/collect.mp3',
+      'sfx/explosion.mp3',
+      'sfx/jump.mp3',
+    ]);
+    print('Audio initialized successfully');
+  } catch (e) {
+    print('Error initializing audio: $e');
+  }
+}
+
+/// Play background music
+void playBackgroundMusic() {
+  if (_isMusicEnabled) {
+    try {
+      FlameAudio.bgm.play(
+        'music/background_music.mp3',
+        volume: _musicVolume,
+      );
+    } catch (e) {
+      print('Error playing background music: $e');
+    }
+  }
+}
+
+/// Stop background music
+void stopBackgroundMusic() {
+  try {
+    FlameAudio.bgm.stop();
+  } catch (e) {
+    print('Error stopping background music: $e');
+  }
+}
+
 }
