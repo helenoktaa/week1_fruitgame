@@ -42,7 +42,7 @@ class _GameScreenState extends State<GameScreen> {
                       color: Colors.black54,
                       borderRadius: BorderRadius.circular(10),
                     ),
-            
+
                     child: ValueListenableBuilder<int>(
                       valueListenable: counter,
                       builder: (context, score, child) {
@@ -77,6 +77,16 @@ class _GameScreenState extends State<GameScreen> {
                 ),
                 // Positioned
               ],
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: ElevatedButton(
+              onPressed: () {
+                counter.value++;
+              },
+              child: const Text("Tambah Score"),
             ),
           ),
         ],
