@@ -14,4 +14,6 @@ final ValueNotifier<int> scoreNotifier = ValueNotifier<int>(0);
  // Play background music
  AudioManager().playBackgroundMusic(); 
  }
+
+  void incrementScore() {}
 }

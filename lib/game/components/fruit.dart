@@ -38,5 +38,18 @@ void update(double dt) {
   }
 }
 
+@override
+void onCollision(
+  Set<Vector2> intersectionPoints,
+  PositionComponent other,
+) {
+  super.onCollision(intersectionPoints, other);
+
+  if (other is Basket) {
+    gameRef.incrementScore();
+    removeFromParent();
+  }
+}
+
 
 }
