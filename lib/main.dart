@@ -3,7 +3,6 @@ import 'package:flame/game.dart';
 import 'game/fruit_catcher_game.dart';
 import 'game/managers/audio_manager.dart';
 
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -12,7 +11,6 @@ void main() async {
 
   runApp(const MyApp());
 }
-
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -29,11 +27,17 @@ class GameScreen extends StatefulWidget {
 }
 
 class _GameScreenState extends State<GameScreen> {
-   late FruitCatcherGame game;
+  late FruitCatcherGame game;
   @override
   void initState() {
     super.initState();
     game = FruitCatcherGame();
+  }
+
+  @override
+  void dispose() {
+    game.onRemove();
+    super.dispose();
   }
 
   @override
